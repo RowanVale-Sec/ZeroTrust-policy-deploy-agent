@@ -1,0 +1,100 @@
+# ---------------------------------------------------------------------------
+# Terraform
+# ---------------------------------------------------------------------------
+# Local plugin/module cache and any nested provider downloads
+**/.terraform/
+**/.terraform.tfstate.lock.info
+
+# State files - must never be committed (use HCP Terraform / remote backends)
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Saved plan output
+tfplan
+*.tfplan
+*.tfplan.*
+
+# Variable files that commonly contain secrets
+*.tfvars
+*.tfvars.json
+!example.tfvars
+!*.example.tfvars
+
+# CLI configuration files
+.terraformrc
+terraform.rc
+
+# Note: .terraform.lock.hcl IS committed on purpose - do not ignore it.
+
+# ---------------------------------------------------------------------------
+# Python (orchestration/azure-function, tests)
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# ---------------------------------------------------------------------------
+# Azure Functions Core Tools
+# ---------------------------------------------------------------------------
+local.settings.json
+bin/
+obj/
+.azurefunctions/
+
+# ---------------------------------------------------------------------------
+# Secrets / environment files
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+*.secrets.yaml
+*.secrets.yml
+
+# ---------------------------------------------------------------------------
+# IDE / editor
+# ---------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------------------
+# OS
+# ---------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db

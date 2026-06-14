@@ -1,0 +1,10 @@
+name: Block-Social-Media
+order: 10
+state: ENABLED
+action: BLOCK
+protocols:
+  - ANY_RULE
+url_categories:
+  - SOCIAL_NETWORKING
+  - SOCIAL_ADULT
+description: Blocks general social-media browsing during business hours

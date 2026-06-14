@@ -1,0 +1,11 @@
+name: Demo-IaC-AppSegment
+description: Demo app segment created via Terraform
+enabled: false
+tcp_port_ranges: ["443", "443"]
+domain_names:
+  - demo-app.internal.example.com
+
+# Reference by YAML filename (without .yaml) — Terraform wires real IDs.
+segment_group: demo-iac
+server_groups:
+  - demo-iac

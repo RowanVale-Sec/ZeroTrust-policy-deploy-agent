@@ -1,0 +1,11 @@
+name: NYC-HQ
+description: New York headquarters site
+country: UNITED_STATES
+tz: UNITED_STATES_AMERICA_NEW_YORK
+auth_required: true
+ssl_scan_enabled: true
+xff_forward_enabled: true
+# Demo placeholder. Set enabled: true and add real org-owned egress IPs
+# (or a vpn_fqdn + vpn_pre_shared_key) before applying.
+enabled: false
+public_ips: []

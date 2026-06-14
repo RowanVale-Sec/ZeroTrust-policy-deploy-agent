@@ -1,0 +1,11 @@
+name: Demo-IaC-ServerGroup
+description: Server group for the IaC demo
+enabled: false
+dynamic_discovery: true
+# mxd-lab App Connector Group (5 active connectors, Chicago)
+app_connector_group_ids:
+  - "72058172784771161"
+new_servers:
+  - name: demo-app-01
+    address: demo-app-01.internal.example.com
+    description: Demo backend host

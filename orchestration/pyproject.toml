@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudsec-ccm-orchestration"
+version = "0.1.0"
+description = "Zscaler Policy-as-Code Orchestrator"
+requires-python = ">=3.11"
+dependencies = [
+  "azure-functions==1.21.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.3",
+  "ruff==0.6.9",
+]
+
+[tool.setuptools]
+# This repo folder isn't a Python distribution — it groups infra/azure-function/snow/tests.
+# Tell setuptools not to auto-discover packages so editable install works.
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["azure-function/.python_packages"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

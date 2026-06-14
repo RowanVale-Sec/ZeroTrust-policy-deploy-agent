@@ -1,0 +1,75 @@
+name: zscaler-plan
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Terraform Scripts/Zscaler/**'
+      - '.github/workflows/zscaler-plan.yml'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  TF_CLOUD_ORGANIZATION: demo-zscaler
+  TF_WORKSPACE: zscaler-dev
+  CONFIG_DIRECTORY: "Terraform Scripts/Zscaler"
+
+jobs:
+  plan:
+    name: Speculative plan on HCP Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload configuration
+        id: upload
+        uses: hashicorp/tfc-workflows-github/actions/upload-configuration@v1.3.2
+        with:
+          token: ${{ secrets.TF_API_TOKEN }}
+          workspace: ${{ env.TF_WORKSPACE }}
+          directory: ${{ env.CONFIG_DIRECTORY }}
+          speculative: true
+
+      - name: Create speculative plan run
+        id: plan
+        uses: hashicorp/tfc-workflows-github/actions/create-run@v1.3.2
+        with:
+          token: ${{ secrets.TF_API_TOKEN }}
+          workspace: ${{ env.TF_WORKSPACE }}
+          configuration_version: ${{ steps.upload.outputs.configuration_version_id }}
+          plan_only: true
+          message: "PR #${{ github.event.pull_request.number }} — ${{ github.event.pull_request.title }}"
+
+      - name: Fetch plan output
+        id: plan_output
+        uses: hashicorp/tfc-workflows-github/actions/plan-output@v1.3.2
+        with:
+          token: ${{ secrets.TF_API_TOKEN }}
+          plan: ${{ steps.plan.outputs.plan_id }}
+
+      - name: Comment plan on PR
+        uses: actions/github-script@v7
+        env:
+          PLAN_STATUS: ${{ steps.plan.outputs.plan_status }}
+          ADD:        ${{ steps.plan_output.outputs.add }}
+          CHANGE:     ${{ steps.plan_output.outputs.change }}
+          DESTROY:    ${{ steps.plan_output.outputs.destroy }}
+          RUN_LINK:   ${{ steps.plan.outputs.run_link }}
+        with:
+          script: |
+            const body = `### Zscaler Terraform plan
+            **Status:** \`${process.env.PLAN_STATUS}\`
+            **Resources:** + ${process.env.ADD}  ~ ${process.env.CHANGE}  - ${process.env.DESTROY}
+            [Open run in HCP Terraform](${process.env.RUN_LINK})`;
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo:  context.repo.repo,
+              body
+            });
+
+      - name: Fail job if plan errored
+        if: steps.plan.outputs.plan_status == 'errored'
+        run: exit 1

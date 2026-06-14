@@ -1,0 +1,8 @@
+name: Bypass-Financial
+order: 5
+state: ENABLED
+action: DO_NOT_DECRYPT
+url_categories:
+  - FINANCE
+  - HEALTH
+description: Skip TLS inspection for finance / healthcare per legal requirement

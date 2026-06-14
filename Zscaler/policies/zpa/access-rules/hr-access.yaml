@@ -1,0 +1,17 @@
+name: HR-Access
+description: Allow HR group to reach HR-Portal
+enabled: false
+action: ALLOW
+operator: AND
+rule_order: 1
+conditions:
+  - operator: OR
+    operands:
+      - object_type: APP
+        lhs: id
+        values: ["216196257331370183"]   # application segment id
+  - operator: OR
+    operands:
+      - object_type: SCIM_GROUP
+        lhs: "idp-id-here"
+        values: ["HR-Group-id"]

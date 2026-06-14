@@ -1,0 +1,7 @@
+.python_packages/
+.venv/
+__pycache__/
+*.pyc
+local.settings.json
+.vscode/
+tests/

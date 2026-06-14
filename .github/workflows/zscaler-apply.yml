@@ -1,0 +1,48 @@
+name: zscaler-apply
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Terraform Scripts/Zscaler/**'
+      - '.github/workflows/zscaler-apply.yml'
+
+permissions:
+  contents: read
+
+env:
+  TF_CLOUD_ORGANIZATION: demo-zscaler
+  TF_WORKSPACE: zscaler-dev
+  CONFIG_DIRECTORY: "Terraform Scripts/Zscaler"
+
+jobs:
+  apply:
+    name: Apply on HCP Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload configuration
+        id: upload
+        uses: hashicorp/tfc-workflows-github/actions/upload-configuration@v1.3.2
+        with:
+          token: ${{ secrets.TF_API_TOKEN }}
+          workspace: ${{ env.TF_WORKSPACE }}
+          directory: ${{ env.CONFIG_DIRECTORY }}
+          speculative: false
+
+      - name: Create apply run
+        id: run
+        uses: hashicorp/tfc-workflows-github/actions/create-run@v1.3.2
+        with:
+          token: ${{ secrets.TF_API_TOKEN }}
+          workspace: ${{ env.TF_WORKSPACE }}
+          configuration_version: ${{ steps.upload.outputs.configuration_version_id }}
+          message: "Merge ${{ github.sha }} by ${{ github.actor }}"
+
+      - name: Auto-apply run
+        uses: hashicorp/tfc-workflows-github/actions/apply-run@v1.3.2
+        with:
+          token: ${{ secrets.TF_API_TOKEN }}
+          run:   ${{ steps.run.outputs.run_id }}
+          comment: "Auto-applied via GitHub Actions for commit ${{ github.sha }}"
